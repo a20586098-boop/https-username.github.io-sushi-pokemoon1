@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SUSHI & POKE MOON — Solothurn</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --white: #f4ede4;
+  --red: #c8102e;
+  --red-dark: #8b0a1e;
+  --gray: #111111;
+  --gray2: #1c1c1c;
+  --border: rgba(244,237,228,0.07);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:auto}
+
+/* ── TOP NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:500;
+  padding:calc(14px + var(--safe-top)) 18px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,8,8,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.1em;color:var(--white);text-decoration:none}
+.logo em{color:var(--red);font-style:normal}
+
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang-sw{display:flex;border:1px solid rgba(200,16,46,.4);overflow:hidden;border-radius:3px}
+.lang-btn{background:none;border:none;color:rgba(244,237,228,.5);font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.12em;padding:6px 11px;cursor:pointer;transition:background .2s,color .2s;text-transform:uppercase}
+.lang-btn.active{background:var(--red);color:#fff}
+
+/* hamburger */
+.ham-btn{background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.ham-btn span{display:block;height:1.5px;background:var(--white);transition:transform .3s,opacity .3s,width .3s}
+.ham-btn span:nth-child(1){width:22px}
+.ham-btn span:nth-child(2){width:16px}
+.ham-btn span:nth-child(3){width:22px}
+.ham-btn.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px);width:22px}
+.ham-btn.open span:nth-child(2){opacity:0;width:0}
+.ham-btn.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px);width:22px}
+
+/* drawer */
+.drawer{position:fixed;top:0;right:-100%;width:75vw;max-width:300px;height:100%;background:var(--gray2);z-index:490;transition:right .35s cubic-bezier(.77,0,.175,1);padding-top:calc(70px + var(--safe-top));border-left:1px solid var(--border)}
+.drawer.open{right:0}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:489;display:none;backdrop-filter:blur(2px)}
+.drawer-overlay.open{display:block}
+.drawer-links{list-style:none;padding:20px 0}
+.drawer-links li a{display:block;padding:16px 28px;color:rgba(244,237,228,.7);text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s}
+.drawer-links li a:active{color:var(--white);padding-left:36px}
+
+/* ── BOTTOM TAB BAR ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  padding-bottom:var(--safe-bottom);
+  background:rgba(8,8,8,.97);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  z-index:400;backdrop-filter:blur(10px);
+}
+.tab-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;cursor:pointer;color:rgba(244,237,228,.35);text-decoration:none;transition:color .2s;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:none;background:none}
+.tab-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tab-item.active{color:var(--red)}
+
+/* ── HERO ── */
+.hero{
+  height:100svh;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hbg{position:absolute;inset:0;background-image:url('https://www.sushi-pokemoon.ch/wp-content/uploads/2023/07/sushis2-1024x461.jpg');background-size:cover;background-position:center 40%;filter:brightness(.28) saturate(.7);transform:scale(1.04);animation:hzoom 14s ease-out forwards}
+@keyframes hzoom{from{transform:scale(1.04)}to{transform:scale(1)}}
+.hbg2{position:absolute;inset:0;background:linear-gradient(160deg,rgba(200,16,46,.12) 0%,transparent 55%,rgba(8,8,8,.9) 100%)}
+.hcontent{position:relative;z-index:2;text-align:center;animation:fadeUp .9s .15s both;padding:0 24px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hjp{font-family:'Noto Serif JP',serif;font-size:.75rem;letter-spacing:.45em;color:var(--red);margin-bottom:14px;opacity:.9}
+.htitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.8rem,18vw,6.5rem);line-height:.88;letter-spacing:.04em;text-shadow:0 0 40px rgba(200,16,46,.25)}
+.htitle em{color:var(--red);font-style:normal}
+.hsub{margin-top:16px;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(244,237,228,.45)}
+.hcta{
+  margin-top:36px;display:inline-block;padding:14px 36px;
+  border:1.5px solid var(--red);color:var(--white);text-decoration:none;
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  background:transparent;transition:background .3s,color .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+.hcta:active{background:var(--red)}
+
+/* ── TICKER ── */
+.ticker{background:var(--red);overflow:hidden;padding:0}
+.ticker-inner{display:flex;animation:tick 28s linear infinite;white-space:nowrap}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{display:flex;align-items:center;gap:14px;padding:12px 28px;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.15em;white-space:nowrap}
+.tick-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4);flex-shrink:0}
+
+/* ── SECTIONS ── */
+section{padding:70px 20px 80px}
+.s-label{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.s-label::after{content:'';width:36px;height:1px;background:var(--red)}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,9vw,3.5rem);line-height:.95;letter-spacing:.04em}
+
+/* ── ABOUT ── */
+.about-hero-img{width:calc(100% + 40px);margin:-70px -20px 28px;height:260px;object-fit:cover;object-position:center 20%;filter:brightness(.65) contrast(1.1)}
+.about-text p{margin-top:18px;line-height:1.85;color:rgba(244,237,228,.65);font-size:.88rem;font-weight:300}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.stat{border-left:2px solid var(--red);padding-left:12px}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1}
+.stat-l{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,237,228,.45);margin-top:2px}
+
+/* ── MENU ── */
+.menu-sec{background:var(--gray);padding-top:70px}
+
+/* scrollable cat nav — no wrapping */
+.cat-nav-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:28px -20px 0;padding:0 20px;border-bottom:1px solid var(--border)}
+.cat-nav-wrap::-webkit-scrollbar{display:none}
+.cat-nav{display:flex;gap:0;width:max-content}
+.cat-btn{
+  background:none;border:none;color:rgba(244,237,228,.38);
+  font-family:'Outfit',sans-serif;font-size:.65rem;letter-spacing:.15em;
+  text-transform:uppercase;font-weight:700;padding:12px 18px;
+  cursor:pointer;position:relative;transition:color .25s;white-space:nowrap;
+}
+.cat-btn::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:2px;background:var(--red);transition:width .3s}
+.cat-btn.active{color:var(--white)}
+.cat-btn.active::after{width:100%}
+
+.cat-panel{display:none}
+.cat-panel.active{display:block}
+
+.sub-head{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.08em;color:var(--red);margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid rgba(200,16,46,.2)}
+
+/* items: single column on mobile */
+.items-grid{display:grid;grid-template-columns:1fr;gap:1px}
+.item{
+  background:var(--black);padding:16px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+  transition:background .2s;gap:12px;
+}
+.item:active{background:rgba(200,16,46,.06)}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:.86rem;font-weight:600;color:var(--white);margin-bottom:3px;line-height:1.35}
+.item-desc{font-size:.72rem;color:rgba(244,237,228,.4);line-height:1.5;font-weight:300}
+.item-price{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--red);white-space:nowrap;letter-spacing:.03em;flex-shrink:0}
+.item-price small{font-family:'Outfit',sans-serif;font-size:.6rem;color:rgba(244,237,228,.3);letter-spacing:.1em;font-weight:400}
+
+/* ── FORMULES ── */
+.formules-w{max-width:600px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr;gap:2px;margin-top:32px}
+.fcard{background:var(--gray2);padding:26px 22px;position:relative;overflow:hidden;border:1px solid var(--border);border-radius:2px}
+.fcard.featured{background:var(--red);border-color:var(--red)}
+.fcard-badge{display:inline-block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border:1px solid currentColor;opacity:.7;margin-bottom:14px}
+.fcard-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.06em;margin-bottom:8px}
+.fcard-desc{font-size:.78rem;line-height:1.75;opacity:.72;font-weight:300}
+.fcard-desc ul{margin-top:6px;padding-left:14px}
+.fcard-desc li{margin-bottom:3px}
+.fcard-price{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;margin-top:16px;display:block;letter-spacing:.04em}
+.fcard-jp{position:absolute;right:12px;bottom:6px;font-family:'Noto Serif JP',serif;font-size:4.5rem;opacity:.08;line-height:1;pointer-events:none}
+
+/* ── HORAIRES ── */
+.hours-sec{background:var(--gray)}
+.hours-w{max-width:600px;margin:0 auto}
+.hours-table{margin-top:28px}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.hday{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,237,228,.45);min-width:90px}
+.htime{font-family:'Noto Serif JP',serif;font-size:.82rem;color:var(--white);text-align:right}
+
+/* ── CONTACT ── */
+.contact-w{max-width:600px;margin:0 auto}
+.cinfo-detail{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start}
+.cicon{width:36px;height:36px;border:1px solid rgba(200,16,46,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem}
+.ctext strong{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,237,228,.35);margin-bottom:2px}
+.ctext span{font-size:.86rem;line-height:1.5}
+.ctext a{color:var(--white);text-decoration:none}
+.ctext a:active{color:var(--red)}
+
+.section-divider{width:100%;height:1px;background:var(--border);margin:40px 0}
+
+/* ── RESERVATION FORM ── */
+.rform .fg{margin-bottom:16px}
+.rform input,.rform select,.rform textarea{
+  width:100%;background:rgba(244,237,228,.04);
+  border:1px solid var(--border);color:var(--white);
+  padding:14px 16px;font-family:'Outfit',sans-serif;font-size:.88rem;
+  outline:none;transition:border-color .25s;
+  appearance:none;-webkit-appearance:none;
+  border-radius:2px;
+}
+.rform input::placeholder,.rform textarea::placeholder{color:rgba(244,237,228,.22)}
+.rform input:focus,.rform select:focus,.rform textarea:focus{border-color:var(--red)}
+.rform select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(244,237,228,0.4)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.rform select option{background:var(--gray2)}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-res{
+  width:100%;background:var(--red);border:none;color:#fff;
+  padding:16px;font-family:'Outfit',sans-serif;font-size:.72rem;
+  letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  cursor:pointer;transition:background .2s;margin-top:6px;
+  border-radius:2px;
+}
+.btn-res:active{background:var(--red-dark)}
+
+/* ── FOOTER ── */
+footer{background:var(--black);padding:40px 20px calc(28px + 60px + var(--safe-bottom));border-top:1px solid var(--border)}
+.foot-w{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.1em}
+.foot-logo em{color:var(--red);font-style:normal}
+.foot-copy{font-size:.62rem;letter-spacing:.1em;color:rgba(244,237,228,.22)}
+.socials{display:flex;gap:10px}
+.soc{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:rgba(244,237,228,.35);font-size:.78rem;text-decoration:none;transition:border-color .2s,color .2s}
+.soc:active{border-color:var(--red);color:var(--red)}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.rev.vis{opacity:1;transform:none}
+
+/* ── CALL-TO-ACTION PILL ── (quick action floating) */
+.quick-call{
+  position:fixed;bottom:calc(70px + var(--safe-bottom) + 16px);right:16px;
+  background:var(--red);border:none;border-radius:50px;
+  color:#fff;font-family:'Outfit',sans-serif;font-size:.65rem;
+  letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+  padding:12px 18px;cursor:pointer;z-index:395;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 4px 24px rgba(200,16,46,.45);
+  transition:transform .2s, opacity .3s;
+  text-decoration:none;
+}
+.quick-call svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick-call:active{transform:scale(.95)}
+.quick-call.hide{opacity:0;pointer-events:none}
+
+/* ── PADDING FOR CONTENT (top nav + bottom bar) ── */
+.page-top{padding-top:calc(58px + var(--safe-top))}
+
+/* ── SCROLL SNAP HERO ARROW ── */
+.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.35;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-hint span{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase}
+.scroll-hint-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--red),transparent)}
+
+/* Smooth scroll padding for sections */
+#about,#menu,#formules,#horaires,#contact{
+  scroll-margin-top:58px
+}
+</style>
+</head>
+<body class="page-top">
+
+<!-- TOP NAV -->
+<nav>
+  <a class="logo" href="#"><em>SUSHI</em>&amp;POKE<em>MOON</em></a>
+  <div class="nav-right">
+    <div class="lang-sw">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('nl')">NL</button>
+    </div>
+    <button class="ham-btn" id="hamBtn" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <ul class="drawer-links">
+    <li><a href="#about" onclick="closeDrawer()" data-fr="L'histoire" data-nl="Ons verhaal">L'histoire</a></li>
+    <li><a href="#menu" onclick="closeDrawer()" data-fr="Menu" data-nl="Menu">Menu</a></li>
+    <li><a href="#formules" onclick="closeDrawer()" data-fr="Formules" data-nl="Formules">Formules</a></li>
+    <li><a href="#horaires" onclick="closeDrawer()" data-fr="Horaires" data-nl="Uren">Horaires</a></li>
+    <li><a href="#contact" onclick="closeDrawer()" data-fr="Contact" data-nl="Contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg"></div>
+  <div class="hbg2"></div>
+  <div class="hcontent">
+    <div class="hjp">寿司 &amp; ポケ · Solothurn · Suisse</div>
+    <h1 class="htitle"><em>SUSHI</em>&amp;POKE<br><em>MOON</em></h1>
+    <p class="hsub" data-fr="Restaurant Japonais · Solothurn, Suisse" data-nl="Japans Restaurant · Solothurn, Zwitserland">Restaurant Japonais · Solothurn, Suisse</p>
+    <a href="#menu" class="hcta"><span data-fr="Découvrir le Menu" data-nl="Ontdek het Menu">Découvrir le Menu</span></a>
+  </div>
+  <div class="scroll-hint"><span data-fr="Défiler" data-nl="Scrollen">Défiler</span><div class="scroll-hint-line"></div></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="SUSHIS FRAIS CHAQUE JOUR" data-nl="ELKE DAG VERSE SUSHI">SUSHIS FRAIS CHAQUE JOUR</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="POKE BOWLS MAISON" data-nl="ZELFGEMAAKTE POKE BOWLS">POKE BOWLS MAISON</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="LIVRAISON RAPIDE" data-nl="SNELLE LEVERING">LIVRAISON RAPIDE</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="INGRÉDIENTS LOCAUX" data-nl="LOKALE INGREDIËNTEN">INGRÉDIENTS LOCAUX</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="BUBBLE TEA &amp; BOISSONS JAPONAISES" data-nl="BUBBLE TEA &amp; JAPANSE DRANKJES">BUBBLE TEA &amp; BOISSONS JAPONAISES</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="MENUS MIDI DÈS 17 CHF" data-nl="LUNCHMENU'S VANAF 17 CHF">MENUS MIDI DÈS 17 CHF</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="SUSHIS FRAIS CHAQUE JOUR" data-nl="ELKE DAG VERSE SUSHI">SUSHIS FRAIS CHAQUE JOUR</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="POKE BOWLS MAISON" data-nl="ZELFGEMAAKTE POKE BOWLS">POKE BOWLS MAISON</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="LIVRAISON RAPIDE" data-nl="SNELLE LEVERING">LIVRAISON RAPIDE</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="INGRÉDIENTS LOCAUX" data-nl="LOKALE INGREDIËNTEN">INGRÉDIENTS LOCAUX</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="BUBBLE TEA &amp; BOISSONS JAPONAISES" data-nl="BUBBLE TEA &amp; JAPANSE DRANKJES">BUBBLE TEA &amp; BOISSONS JAPONAISES</span></div>
+    <div class="tick-item"><div class="tick-dot"></div><span data-fr="MENUS MIDI DÈS 17 CHF" data-nl="LUNCHMENU'S VANAF 17 CHF">MENUS MIDI DÈS 17 CHF</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <img class="about-hero-img rev" src="https://www.sushi-pokemoon.ch/wp-content/uploads/2023/12/maki-222.png" alt="Sushi Moon">
+  <div class="rev">
+    <div class="s-label" data-fr="Notre Histoire" data-nl="Ons Verhaal">Notre Histoire</div>
+    <h2 class="s-title" data-fr="L'ART DU JAPON EN SUISSE" data-nl="DE KUNST VAN JAPAN IN ZWITSERLAND">L'ART DU JAPON<br>EN SUISSE</h2>
+    <p data-fr="Né d'une passion pour la cuisine japonaise authentique, Sushi &amp; Pokemoon est un voyage sensoriel unique au cœur de Solothurn. Aussi coloré que les rues de Tokyo, notre restaurant fusionne tout ce que ce délicieux pays a à offrir." data-nl="Geboren uit een passie voor authentieke Japanse keuken, is Sushi &amp; Pokemoon een unieke zintuiglijke reis in het hart van Solothurn. Zo kleurrijk als de straten van Tokio, combineert ons restaurant alles wat dit heerlijke land te bieden heeft.">Né d'une passion pour la cuisine japonaise authentique, Sushi &amp; Pokemoon est un voyage sensoriel unique au cœur de Solothurn.</p>
+    <p data-fr="Nous cuisinons sur place tous nos plats à partir de produits exclusivement frais de la région. Plongez dans les sushis et sashimis les plus frais et faits à la main, dans des bols fumants de ramen, des tempuras croustillants et des poke bowls savoureux." data-nl="Wij bereiden al onze gerechten ter plaatse met uitsluitend verse, regionale producten. Geniet van de versste handgemaakte sushi en sashimi, dampende ramen, krokante tempura en smaakvolle poke bowls.">Nous cuisinons sur place tous nos plats à partir de produits exclusivement frais de la région.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l" data-fr="Frais" data-nl="Vers">Frais</div></div>
+      <div class="stat"><div class="stat-n">5★</div><div class="stat-l" data-fr="Avis clients" data-nl="Reviews">Avis clients</div></div>
+      <div class="stat"><div class="stat-n">200+</div><div class="stat-l" data-fr="Créations" data-nl="Gerechten">Créations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-sec">
+  <div class="rev">
+    <div class="s-label" data-fr="Notre Menu" data-nl="Ons Menu">Notre Menu</div>
+    <h2 class="s-title" data-fr="TOUTES NOS SAVEURS" data-nl="AL ONZE SMAKEN">TOUTES NOS SAVEURS</h2>
+  </div>
+
+  <div class="cat-nav-wrap">
+    <div class="cat-nav">
+      <button class="cat-btn active" onclick="showCat('entrees')" data-fr="Entrées" data-nl="Voorgerechten">Entrées</button>
+      <button class="cat-btn" onclick="showCat('special-rolls')" data-fr="Special Rolls" data-nl="Special Rolls">Special Rolls</button>
+      <button class="cat-btn" onclick="showCat('hot-rolls')" data-fr="Hot Rolls" data-nl="Hot Rolls">Hot Rolls</button>
+      <button class="cat-btn" onclick="showCat('maki')" data-fr="Maki" data-nl="Maki">Maki</button>
+      <button class="cat-btn" onclick="showCat('california')" data-fr="California" data-nl="California">California</button>
+      <button class="cat-btn" onclick="showCat('crispy-crunch')" data-fr="Crispy &amp; Crunch" data-nl="Crispy &amp; Crunch">Crispy &amp; Crunch</button>
+      <button class="cat-btn" onclick="showCat('spring-snow')" data-fr="Spring &amp; Snow" data-nl="Spring &amp; Snow">Spring &amp; Snow</button>
+      <button class="cat-btn" onclick="showCat('shichimi-tobiko')" data-fr="Shichimi &amp; Tobiko" data-nl="Shichimi &amp; Tobiko">Shichimi &amp; Tobiko</button>
+      <button class="cat-btn" onclick="showCat('salmon-gun')" data-fr="Salmon &amp; Gunkan" data-nl="Salmon &amp; Gunkan">Salmon &amp; Gunkan</button>
+      <button class="cat-btn" onclick="showCat('nigiri-sashimi')" data-fr="Nigiri &amp; Sashimi" data-nl="Nigiri &amp; Sashimi">Nigiri &amp; Sashimi</button>
+      <button class="cat-btn" onclick="showCat('temaki-tartare')" data-fr="Temaki &amp; Tartare" data-nl="Temaki &amp; Tartare">Temaki &amp; Tartare</button>
+      <button class="cat-btn" onclick="showCat('bowls')" data-fr="Bowls" data-nl="Bowls">Bowls</button>
+      <button class="cat-btn" onclick="showCat('hot-dishes')" data-fr="Plats chauds" data-nl="Warme gerechten">Plats chauds</button>
+      <button class="cat-btn" onclick="showCat('desserts')" data-fr="Desserts" data-nl="Desserts">Desserts</button>
+      <button class="cat-btn" onclick="showCat('boissons')" data-fr="Boissons" data-nl="Dranken">Boissons</button>
+    </div>
+  </div>
+
+  <!-- ENTREES -->
+  <div class="cat-panel active" id="cat-entrees">
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crevette tempura (6 pièces)" data-nl="Garnaal tempura (6 stuks)">Crevette tempura (6 pièces)</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Edamame" data-nl="Edamame">Edamame</div><div class="item-desc" data-fr="Haricots japonais cuits à la vapeur" data-nl="Gestoomde Japanse bonen">Haricots japonais cuits à la vapeur</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gyoza Mix (12 pièces)" data-nl="Gyoza Mix (12 stuks)">Gyoza Mix (12 pièces)</div><div class="item-desc" data-fr="4 crevette · 4 poulet · 4 végétarien" data-nl="4 garnaal · 4 kip · 4 vegetarisch">4 crevette · 4 poulet · 4 végétarien</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gyoza Poulet (5 pièces)" data-nl="Gyoza Kip (5 stuks)">Gyoza Poulet (5 pièces)</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gyoza Végétarien (5 pièces)" data-nl="Gyoza Vegetarisch (5 stuks)">Gyoza Végétarien (5 pièces)</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gyoza Crevette (5 pièces)" data-nl="Gyoza Garnaal (5 stuks)">Gyoza Crevette (5 pièces)</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Portion de riz" data-nl="Portie rijst">Portion de riz</div></div><div class="item-price">5<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salade de chou" data-nl="Koolsalade">Salade de chou</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salade de crevette" data-nl="Garnaalsalade">Salade de crevette</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salade de mangue" data-nl="Mangosalade">Salade de mangue</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salade de poulet" data-nl="Kipsalade">Salade de poulet</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salade de tofu" data-nl="Tofusalade">Salade de tofu</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salade wakame" data-nl="Wakami salade">Salade wakame</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Soupe miso" data-nl="Misosoep">Soupe miso</div></div><div class="item-price">6<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sunomono" data-nl="Sunomono">Sunomono</div></div><div class="item-price">5<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Takoyaki (5 pièces)" data-nl="Takoyaki (5 stuks)">Takoyaki (5 pièces)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Tsukune poulet (3 pièces)" data-nl="Kip Tsukune (3 stuks)">Tsukune poulet (3 pièces)</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Yakitori poulet (3 pièces)" data-nl="Kip Yakitori (3 stuks)">Yakitori poulet (3 pièces)</div></div><div class="item-price">9<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- SPECIAL ROLLS -->
+  <div class="cat-panel" id="cat-special-rolls">
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Dragon Roll (8 pièces)</div><div class="item-desc" data-fr="crevette tempura, avocat, concombre, ikura, spicy mayo" data-nl="garnaal tempura, avocado, komkommer, ikura, spicy mayo">crevette tempura, avocat, concombre, ikura, spicy mayo</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Futomaki Protéine (8 pièces)" data-nl="Futomaki Proteïne (8 stuks)">Futomaki Protéine (8 pièces)</div><div class="item-desc" data-fr="saumon, crevette tempura, carotte, wakame, sésame, teriyaki, spicy mayo" data-nl="zalm, garnaal tempura, wortel, wakame, sesam, teriyaki, spicy mayo">saumon, crevette tempura, carotte, wakame, sésame, teriyaki, spicy mayo</div></div><div class="item-price">25<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Futomaki Végétarien (8 pièces)" data-nl="Futomaki Vegetarisch (8 stuks)">Futomaki Végétarien (8 pièces)</div><div class="item-desc" data-fr="carotte, salade verte, avocat, concombre, teriyaki" data-nl="wortel, sla, avocado, komkommer, teriyaki">carotte, salade verte, avocat, concombre, teriyaki</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mango Tango Roll (8 pièces)</div><div class="item-desc" data-fr="poulet, concombre, mangue, pousse d'oignon, spicy mayo" data-nl="kip, komkommer, mango, uiensprout, spicy mayo">poulet, concombre, mangue, pousse d'oignon, spicy mayo</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Moon Exotique Roll (8 pièces)</div><div class="item-desc" data-fr="tartare de saumon, avocat, cheese, mangue, groseille" data-nl="zalmtartare, avocado, roomkaas, mango, aalbes">tartare de saumon, avocat, cheese, mangue, groseille</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Moon Poulet Roll (8 pièces)" data-nl="Moon Kip Roll (8 stuks)">Moon Poulet Roll (8 pièces)</div><div class="item-desc" data-fr="poulet, concombre, oignon frit, spicy mayo, sauce soja sucrée" data-nl="kip, komkommer, gebakken ui, spicy mayo, zoete sojasaus">poulet, concombre, oignon frit, spicy mayo</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Moon Végétarien Roll (8 pièces)" data-nl="Moon Vegetarisch Roll (8 stuks)">Moon Végétarien Roll (8 pièces)</div><div class="item-desc" data-fr="avocat, concombre, carotte, brunoise de poivron" data-nl="avocado, komkommer, wortel, paprikabrunoise">avocat, concombre, carotte, brunoise de poivron</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Rainbow Roll (8 pièces)</div><div class="item-desc" data-fr="saumon, thon, dorade, crabe, avocat" data-nl="zalm, tonijn, zeebaars, krab, avocado">saumon, thon, dorade, crabe, avocat</div></div><div class="item-price">23<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spécial Saumon Tataki Roll (8 pièces)" data-nl="Speciaal Zalm Tataki Roll (8 stuks)">Spécial Saumon Tataki Roll (8 pièces)</div><div class="item-desc" data-fr="saumon snacké, avocat, concombre, échalote, brunoise de poivron, teriyaki" data-nl="gebakken zalm, avocado, komkommer, sjalot, paprikabrunoise, teriyaki">saumon snacké, avocat, concombre, échalote, teriyaki</div></div><div class="item-price">24<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spécial Thon Tataki Roll (8 pièces)" data-nl="Speciaal Tonijn Tataki Roll (8 stuks)">Spécial Thon Tataki Roll (8 pièces)</div><div class="item-desc" data-fr="thon snacké, avocat, concombre, échalote, brunoise de poivron, teriyaki" data-nl="gebakken tonijn, avocado, komkommer, sjalot, paprikabrunoise, teriyaki">thon snacké, avocat, concombre, échalote, teriyaki</div></div><div class="item-price">25<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">The Fire Roll (8 pièces)</div><div class="item-desc" data-fr="saumon, tartare de thon, avocat, sauce chili, ciboulette thaï" data-nl="zalm, tonijntartare, avocado, chilisaus, Thaise bieslook">saumon, tartare de thon, avocat, sauce chili</div></div><div class="item-price">23<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- HOT ROLLS -->
+  <div class="cat-panel" id="cat-hot-rolls">
+    <div class="sub-head" data-fr="Hot California Rolls" data-nl="Hot California Rolls">Hot California Rolls</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot California Roll avocat, mangue, poireau, teriyaki" data-nl="Hot California Roll avocado, mango, prei, teriyaki">Hot California Roll avocat, mangue, poireau, teriyaki</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot California Roll crevette tempura, cheese, poireaux, teriyaki" data-nl="Hot California Roll garnaal tempura, roomkaas, prei, teriyaki">Hot California Roll crevette tempura, cheese, teriyaki</div></div><div class="item-price">25<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot California Roll crevette, cheese, poireaux, teriyaki" data-nl="Hot California Roll garnaal, roomkaas, prei, teriyaki">Hot California Roll crevette, cheese, poireaux, teriyaki</div></div><div class="item-price">26<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot California Roll poulet, cheese, poireaux, teriyaki" data-nl="Hot California Roll kip, roomkaas, prei, teriyaki">Hot California Roll poulet, cheese, poireaux, teriyaki</div></div><div class="item-price">24<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot California Roll saumon, cheese, poireaux, teriyaki" data-nl="Hot California Roll zalm, roomkaas, prei, teriyaki">Hot California Roll saumon, cheese, poireaux, teriyaki</div></div><div class="item-price">22<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Hot Spring Rolls" data-nl="Hot Spring Rolls">Hot Spring Rolls</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot Spring Roll avocat, mangue, sweet chili" data-nl="Hot Spring Roll avocado, mango, sweet chili">Hot Spring Roll avocat, mangue, sweet chili</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot Spring Roll crevette tempura, cheese, spicy mayo" data-nl="Hot Spring Roll garnaal tempura, roomkaas, spicy mayo">Hot Spring Roll crevette tempura, cheese, spicy mayo</div></div><div class="item-price">24<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot Spring Roll crevette, cheese, spicy mayo" data-nl="Hot Spring Roll garnaal, roomkaas, spicy mayo">Hot Spring Roll crevette, cheese, spicy mayo</div></div><div class="item-price">25<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot Spring Roll poulet, cheese, spicy mayo" data-nl="Hot Spring Roll kip, roomkaas, spicy mayo">Hot Spring Roll poulet, cheese, spicy mayo</div></div><div class="item-price">23<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Hot Spring Roll saumon, cheese, spicy mayo" data-nl="Hot Spring Roll zalm, roomkaas, spicy mayo">Hot Spring Roll saumon, cheese, spicy mayo</div></div><div class="item-price">21<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- MAKI -->
+  <div class="cat-panel" id="cat-maki">
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki avocat (6 pièces)" data-nl="Maki avocado (6 stuks)">Maki avocat (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki avocat, cheese (6 pièces)" data-nl="Maki avocado, roomkaas (6 stuks)">Maki avocat, cheese (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki avocat, concombre (6 pièces)" data-nl="Maki avocado, komkommer (6 stuks)">Maki avocat, concombre (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki carotte (6 pièces)" data-nl="Maki wortel (6 stuks)">Maki carotte (6 pièces)</div></div><div class="item-price">6<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki carotte, spicy mayo (6 pièces)" data-nl="Maki wortel, spicy mayo (6 stuks)">Maki carotte, spicy mayo (6 pièces)</div></div><div class="item-price">6<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki concombre, cheese (6 pièces)" data-nl="Maki komkommer, roomkaas (6 stuks)">Maki concombre, cheese (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki concombre, sésame (6 pièces)" data-nl="Maki komkommer, sesam (6 stuks)">Maki concombre, sésame (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki crabe, spicy mayo (6 pièces)" data-nl="Maki krab, spicy mayo (6 stuks)">Maki crabe, spicy mayo (6 pièces)</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki crabe, avocat, spicy mayo (6 pièces)" data-nl="Maki krab, avocado, spicy mayo (6 stuks)">Maki crabe, avocat, spicy mayo (6 pièces)</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki crevettes, spicy mayo (6 pièces)" data-nl="Maki garnalen, spicy mayo (6 stuks)">Maki crevettes, spicy mayo (6 pièces)</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki mangue (6 pièces)" data-nl="Maki mango (6 stuks)">Maki mangue (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki saumon (6 pièces)" data-nl="Maki zalm (6 stuks)">Maki saumon (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki saumon, avocat (6 pièces)" data-nl="Maki zalm, avocado (6 stuks)">Maki saumon, avocat (6 pièces)</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki saumon, cheese (6 pièces)" data-nl="Maki zalm, roomkaas (6 stuks)">Maki saumon, cheese (6 pièces)</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki saumon, spicy mayo (6 pièces)" data-nl="Maki zalm, spicy mayo (6 stuks)">Maki saumon, spicy mayo (6 pièces)</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki thon (6 pièces)" data-nl="Maki tonijn (6 stuks)">Maki thon (6 pièces)</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki thon cuit, spicy mayo (6 pièces)" data-nl="Maki gekookte tonijn, spicy mayo (6 stuks)">Maki thon cuit, spicy mayo (6 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki thon, avocat (6 pièces)" data-nl="Maki tonijn, avocado (6 stuks)">Maki thon, avocat (6 pièces)</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki émincé de poulet, spicy mayo (6 pièces)" data-nl="Maki kipfilet, spicy mayo (6 stuks)">Maki émincé de poulet, spicy mayo (6 pièces)</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Maki wakame (6 pièces)" data-nl="Maki wakame (6 stuks)">Maki wakame (6 pièces)</div></div><div class="item-price">6<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- CALIFORNIA -->
+  <div class="cat-panel" id="cat-california">
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll avocat, cheese (6 pièces)" data-nl="California Roll avocado, roomkaas (6 stuks)">California Roll avocat, cheese (6 pièces)</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll avocat, concombre (6 pièces)" data-nl="California Roll avocado, komkommer (6 stuks)">California Roll avocat, concombre (6 pièces)</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll avocat, concombre, carotte (6 pièces)" data-nl="California Roll avocado, komkommer, wortel (6 stuks)">California Roll avocat, concombre, carotte (6 p.)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll avocat, concombre, cheese (6 pièces)" data-nl="California Roll avocado, komkommer, roomkaas (6 stuks)">California Roll avocat, concombre, cheese (6 p.)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll concombre, cheese (6 pièces)" data-nl="California Roll komkommer, roomkaas (6 stuks)">California Roll concombre, cheese (6 pièces)</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll crabe, avocat, spicy mayo (6 pièces)" data-nl="California Roll krab, avocado, spicy mayo (6 stuks)">California Roll crabe, avocat, spicy mayo (6 p.)</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll crevette tempura, concombre, spicy mayo (6 pièces)" data-nl="California Roll garnaal tempura, komkommer, spicy mayo (6 stuks)">California Roll crevette tempura, spicy mayo (6 p.)</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll crevette, avocat, spicy mayo (6 pièces)" data-nl="California Roll garnaal, avocado, spicy mayo (6 stuks)">California Roll crevette, avocat, spicy mayo (6 p.)</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll poulet, concombre, pousse d'oignon, spicy mayo (6 pièces)" data-nl="California Roll kip, komkommer, uiensprout, spicy mayo (6 stuks)">California Roll poulet, concombre, spicy mayo (6 p.)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll saumon, avocat (6 pièces)" data-nl="California Roll zalm, avocado (6 stuks)">California Roll saumon, avocat (6 pièces)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll saumon, avocat, cheese (6 pièces)" data-nl="California Roll zalm, avocado, roomkaas (6 stuks)">California Roll saumon, avocat, cheese (6 p.)</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll saumon, cheese (6 pièces)" data-nl="California Roll zalm, roomkaas (6 stuks)">California Roll saumon, cheese (6 pièces)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll saumon, concombre, mangue (6 pièces)" data-nl="California Roll zalm, komkommer, mango (6 stuks)">California Roll saumon, concombre, mangue (6 p.)</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll thon cuit, avocat, spicy mayo (6 pièces)" data-nl="California Roll gekookte tonijn, avocado, spicy mayo (6 stuks)">California Roll thon cuit, avocat, spicy mayo (6 p.)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="California Roll thon, avocat (6 pièces)" data-nl="California Roll tonijn, avocado (6 stuks)">California Roll thon, avocat (6 pièces)</div></div><div class="item-price">13<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- CRISPY & CRUNCH -->
+  <div class="cat-panel" id="cat-crispy-crunch">
+    <div class="sub-head" data-fr="Crispy Rolls (6 pièces)" data-nl="Crispy Rolls (6 stuks)">Crispy Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll avocat, cheese" data-nl="Crispy Roll avocado, roomkaas">Crispy Roll avocat, cheese</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll avocat, concombre" data-nl="Crispy Roll avocado, komkommer">Crispy Roll avocat, concombre</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll avocat, concombre, carotte" data-nl="Crispy Roll avocado, komkommer, wortel">Crispy Roll avocat, concombre, carotte</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll crabe, avocat, spicy mayo" data-nl="Crispy Roll krab, avocado, spicy mayo">Crispy Roll crabe, avocat, spicy mayo</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll crevette tempura, concombre, spicy mayo" data-nl="Crispy Roll garnaal tempura, komkommer, spicy mayo">Crispy Roll crevette tempura, spicy mayo</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll poulet, concombre, spicy mayo" data-nl="Crispy Roll kip, komkommer, spicy mayo">Crispy Roll poulet, concombre, spicy mayo</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll saumon, avocat" data-nl="Crispy Roll zalm, avocado">Crispy Roll saumon, avocat</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll saumon, avocat, cheese" data-nl="Crispy Roll zalm, avocado, roomkaas">Crispy Roll saumon, avocat, cheese</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll thon cuit, avocat, spicy mayo" data-nl="Crispy Roll gekookte tonijn, avocado, spicy mayo">Crispy Roll thon cuit, avocat, spicy mayo</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crispy Roll thon, avocat" data-nl="Crispy Roll tonijn, avocado">Crispy Roll thon, avocat</div></div><div class="item-price">13<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Crunch Rolls (6 pièces)" data-nl="Crunch Rolls (6 stuks)">Crunch Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll avocat, cheese, teriyaki" data-nl="Crunch Roll avocado, roomkaas, teriyaki">Crunch Roll avocat, cheese, teriyaki</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll avocat, concombre, teriyaki" data-nl="Crunch Roll avocado, komkommer, teriyaki">Crunch Roll avocat, concombre, teriyaki</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll crevette tempura, concombre, mayo teriyaki, teriyaki" data-nl="Crunch Roll garnaal tempura, komkommer, mayo teriyaki, teriyaki">Crunch Roll crevette tempura, mayo teriyaki</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll poulet, concombre, mayo teriyaki, teriyaki" data-nl="Crunch Roll kip, komkommer, mayo teriyaki, teriyaki">Crunch Roll poulet, concombre, mayo teriyaki</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll saumon, avocat, cheese, teriyaki" data-nl="Crunch Roll zalm, avocado, roomkaas, teriyaki">Crunch Roll saumon, avocat, cheese, teriyaki</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll saumon, avocat, teriyaki" data-nl="Crunch Roll zalm, avocado, teriyaki">Crunch Roll saumon, avocat, teriyaki</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Crunch Roll thon cuit, avocat, spicy mayo, teriyaki" data-nl="Crunch Roll gekookte tonijn, avocado, spicy mayo, teriyaki">Crunch Roll thon cuit, avocat, spicy mayo</div></div><div class="item-price">12<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- SPRING & SNOW -->
+  <div class="cat-panel" id="cat-spring-snow">
+    <div class="sub-head" data-fr="Spring Rolls (6 pièces)" data-nl="Spring Rolls (6 stuks)">Spring Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll avocat, cheese" data-nl="Spring Roll avocado, roomkaas">Spring Roll avocat, cheese</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll avocat, concombre" data-nl="Spring Roll avocado, komkommer">Spring Roll avocat, concombre</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll crabe, avocat, spicy mayo" data-nl="Spring Roll krab, avocado, spicy mayo">Spring Roll crabe, avocat, spicy mayo</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll crevette tempura, concombre, spicy mayo" data-nl="Spring Roll garnaal tempura, komkommer, spicy mayo">Spring Roll crevette tempura, spicy mayo</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll saumon, avocat, menthe" data-nl="Spring Roll zalm, avocado, munt">Spring Roll saumon, avocat, menthe</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll saumon, avocat, tobiko" data-nl="Spring Roll zalm, avocado, tobiko">Spring Roll saumon, avocat, tobiko</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll thon, avocat" data-nl="Spring Roll tonijn, avocado">Spring Roll thon, avocat</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Spring Roll poulet, concombre, pousse d'oignon, spicy mayo" data-nl="Spring Roll kip, komkommer, uiensprout, spicy mayo">Spring Roll poulet, concombre, spicy mayo</div></div><div class="item-price">11<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Snow Rolls (6 pièces)" data-nl="Snow Rolls (6 stuks)">Snow Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll avocat, cheese" data-nl="Snow Roll avocado, roomkaas">Snow Roll avocat, cheese</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll saumon, avocat" data-nl="Snow Roll zalm, avocado">Snow Roll saumon, avocat</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll saumon, cheese" data-nl="Snow Roll zalm, roomkaas">Snow Roll saumon, cheese</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll saumon, mangue" data-nl="Snow Roll zalm, mango">Snow Roll saumon, mangue</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll thon, avocat" data-nl="Snow Roll tonijn, avocado">Snow Roll thon, avocat</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll poulet, concombre, spicy mayo" data-nl="Snow Roll kip, komkommer, spicy mayo">Snow Roll poulet, concombre, spicy mayo</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Snow Roll thon cuit, avocat, spicy mayo" data-nl="Snow Roll gekookte tonijn, avocado, spicy mayo">Snow Roll thon cuit, avocat, spicy mayo</div></div><div class="item-price">11<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- SHICHIMI & TOBIKO -->
+  <div class="cat-panel" id="cat-shichimi-tobiko">
+    <div class="sub-head" data-fr="Shichimi Rolls (6 pièces)" data-nl="Shichimi Rolls (6 stuks)">Shichimi Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Shichimi Roll saumon, avocat" data-nl="Shichimi Roll zalm, avocado">Shichimi Roll saumon, avocat</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Shichimi Roll crabe, avocat, spicy mayo" data-nl="Shichimi Roll krab, avocado, spicy mayo">Shichimi Roll crabe, avocat, spicy mayo</div></div><div class="item-price">15<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Shichimi Roll crevette tempura, concombre, spicy mayo" data-nl="Shichimi Roll garnaal tempura, komkommer, spicy mayo">Shichimi Roll crevette tempura, spicy mayo</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Shichimi Roll saumon, avocat, cheese" data-nl="Shichimi Roll zalm, avocado, roomkaas">Shichimi Roll saumon, avocat, cheese</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Shichimi Roll thon, avocat" data-nl="Shichimi Roll tonijn, avocado">Shichimi Roll thon, avocat</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Shichimi Roll poulet, concombre, spicy mayo" data-nl="Shichimi Roll kip, komkommer, spicy mayo">Shichimi Roll poulet, concombre, spicy mayo</div></div><div class="item-price">13<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Tobiko Rolls (6 pièces)" data-nl="Tobiko Rolls (6 stuks)">Tobiko Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Tobiko Roll crabe, avocat, spicy" data-nl="Tobiko Roll krab, avocado, spicy">Tobiko Roll crabe, avocat, spicy</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Tobiko Roll crevette, avocat, spicy mayo" data-nl="Tobiko Roll garnaal, avocado, spicy mayo">Tobiko Roll crevette, avocat, spicy mayo</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Tobiko Roll saumon, avocat" data-nl="Tobiko Roll zalm, avocado">Tobiko Roll saumon, avocat</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Tobiko Roll thon, avocat" data-nl="Tobiko Roll tonijn, avocado">Tobiko Roll thon, avocat</div></div><div class="item-price">13<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- SALMON & GUNKAN -->
+  <div class="cat-panel" id="cat-salmon-gun">
+    <div class="sub-head" data-fr="Salmon Rolls (6 pièces)" data-nl="Salmon Rolls (6 stuks)">Salmon Rolls (6 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salmon Roll avocat, cheese" data-nl="Salmon Roll avocado, roomkaas">Salmon Roll avocat, cheese</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salmon Roll cheese" data-nl="Salmon Roll roomkaas">Salmon Roll cheese</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salmon Roll concombre, cheese" data-nl="Salmon Roll komkommer, roomkaas">Salmon Roll concombre, cheese</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Salmon Roll mangue, cheese" data-nl="Salmon Roll mango, roomkaas">Salmon Roll mangue, cheese</div></div><div class="item-price">12<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Gunkan (2 pièces)" data-nl="Gunkan (2 stuks)">Gunkan (2 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gunkan ikura" data-nl="Gunkan ikura">Gunkan ikura</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gunkan saumon, cheese" data-nl="Gunkan zalm, roomkaas">Gunkan saumon, cheese</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gunkan saumon, crevette tempura, teriyaki, pousse d'oignon" data-nl="Gunkan zalm, garnaal tempura, teriyaki, uiensprout">Gunkan saumon, crevette tempura, teriyaki</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gunkan tartare de saumon" data-nl="Gunkan zalmtartare">Gunkan tartare de saumon</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Gunkan tartare de thon" data-nl="Gunkan tonijntartare">Gunkan tartare de thon</div></div><div class="item-price">13<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- NIGIRI & SASHIMI -->
+  <div class="cat-panel" id="cat-nigiri-sashimi">
+    <div class="sub-head" data-fr="Nigiri (2 pièces)" data-nl="Nigiri (2 stuks)">Nigiri (2 pièces)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri concombre" data-nl="Nigiri komkommer">Nigiri concombre</div></div><div class="item-price">5<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri crevette" data-nl="Nigiri garnaal">Nigiri crevette</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri dorade" data-nl="Nigiri zeebaars">Nigiri dorade</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri dorade snacké" data-nl="Nigiri gebakken zeebaars">Nigiri dorade snacké</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri mangue" data-nl="Nigiri mango">Nigiri mangue</div></div><div class="item-price">6<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri saumon" data-nl="Nigiri zalm">Nigiri saumon</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri saumon snacké" data-nl="Nigiri gebakken zalm">Nigiri saumon snacké</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri saumon, avocat" data-nl="Nigiri zalm, avocado">Nigiri saumon, avocat</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri saumon, cheese" data-nl="Nigiri zalm, roomkaas">Nigiri saumon, cheese</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri thon" data-nl="Nigiri tonijn">Nigiri thon</div></div><div class="item-price">8<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri thon snacké" data-nl="Nigiri gebakken tonijn">Nigiri thon snacké</div></div><div class="item-price">9<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri Mix 1 (8 pièces) — 4x saumon, 4x thon" data-nl="Nigiri Mix 1 (8 stuks) — 4x zalm, 4x tonijn">Nigiri Mix 1 (8 p.) — 4x saumon, 4x thon</div></div><div class="item-price">28<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri Mix 2 (8 pièces)" data-nl="Nigiri Mix 2 (8 stuks)">Nigiri Mix 2 (8 p.) — saumon &amp; thon snackés</div></div><div class="item-price">32<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri Mix 3 (10 pièces)" data-nl="Nigiri Mix 3 (10 stuks)">Nigiri Mix 3 (10 p.)</div><div class="item-desc">2x saumon · 2x thon · 2x dorade · 2x crevette · 2x saumon, avocat</div></div><div class="item-price">36<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Nigiri Mix végétarien (8 pièces)" data-nl="Nigiri Mix vegetarisch (8 stuks)">Nigiri Mix végétarien (8 p.)</div></div><div class="item-price">20<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Sashimi" data-nl="Sashimi">Sashimi</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sashimi saumon (4 pièces)" data-nl="Sashimi zalm (4 stuks)">Sashimi saumon (4 pièces)</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sashimi saumon (12 pièces)" data-nl="Sashimi zalm (12 stuks)">Sashimi saumon (12 pièces)</div></div><div class="item-price">25<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sashimi thon (4 pièces)" data-nl="Sashimi tonijn (4 stuks)">Sashimi thon (4 pièces)</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sashimi thon (12 pièces)" data-nl="Sashimi tonijn (12 stuks)">Sashimi thon (12 pièces)</div></div><div class="item-price">28<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sashimi dorade (4 pièces)" data-nl="Sashimi zeebaars (4 stuks)">Sashimi dorade (4 pièces)</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Sashimi Mix (12 pièces)" data-nl="Sashimi Mix (12 stuks)">Sashimi Mix (12 p.) — saumon, thon, dorade</div></div><div class="item-price">28<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Sashimi Tataki" data-nl="Sashimi Tataki">Sashimi Tataki</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Tataki saumon, échalotte, brunoise (4 p.)</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Tataki saumon, truffe, sésame (4 p.)</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Tataki thon, échalotte, brunoise (4 p.)</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Tataki thon, truffe, sésame (4 p.)</div></div><div class="item-price">14<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Tataki Mix échalotte (8 p.) — 4x saumon, 4x thon</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Tataki Mix truffe (8 p.) — 4x saumon, 4x thon</div></div><div class="item-price">24<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- TEMAKI & TARTARE -->
+  <div class="cat-panel" id="cat-temaki-tartare">
+    <div class="sub-head" data-fr="Temaki (1 pièce)" data-nl="Temaki (1 stuk)">Temaki (1 pièce)</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Temaki crabe, avocat, spicy mayo</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Temaki crevette, avocat, spicy mayo</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Temaki saumon, avocat, sésame</div></div><div class="item-price">10<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Temaki tartare de saumon, avocat</div></div><div class="item-price">11<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Temaki tartare de thon, avocat</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Temaki thon, avocat, sésame</div></div><div class="item-price">11<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Tartare" data-nl="Tartare">Tartare</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Tartare de saumon, avocat, ciboulette thaï</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Tartare de thon, avocat, ciboulette thaï</div></div><div class="item-price">22<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- BOWLS -->
+  <div class="cat-panel" id="cat-bowls">
+    <div class="sub-head" data-fr="Poke Bowl" data-nl="Poke Bowl">Poke Bowl</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name" data-fr="Poke Bowl (composez votre propre bowl)" data-nl="Poke Bowl (stel je eigen bowl samen)">Poke Bowl</div><div class="item-desc" data-fr="Composez votre propre poke bowl" data-nl="Stel je eigen poke bowl samen">Composez votre propre poke bowl</div></div><div class="item-price" style="font-size:.85rem;align-self:center" data-fr="Sur commande" data-nl="Op bestelling">Sur commande</div></div>
+    </div>
+    <div class="sub-head" data-fr="Chirashi Bowl" data-nl="Chirashi Bowl">Chirashi Bowl</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl saumon</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl saumon, avocat</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl thon</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl thon, avocat</div></div><div class="item-price">23<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl Mix 1 — saumon, thon</div></div><div class="item-price">23<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl Mix 2 — saumon, thon, avocat</div></div><div class="item-price">24<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Chirashi Bowl Mix 3 — saumon, thon, dorade</div></div><div class="item-price">25<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- HOT DISHES -->
+  <div class="cat-panel" id="cat-hot-dishes">
+    <div class="sub-head" data-fr="Riz sauté" data-nl="Gebakken rijst">Riz sauté</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Riz sauté crevette</div><div class="item-desc">crevette, carotte, chou, brocoli, ciboulette thaï</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Riz sauté poulet</div><div class="item-desc">poulet, carotte, chou, brocoli, ciboulette thaï</div></div><div class="item-price">19<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Riz sauté saumon</div><div class="item-desc">saumon, carotte, chou, brocoli, ciboulette thaï</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Riz sauté végétarien (Falafel)</div></div><div class="item-price">17<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Udon" data-nl="Udon">Udon</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Udon bœuf</div><div class="item-desc">bœuf, sauce mushroom, ail, carotte, cébette, échalotte, oignon frit</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Udon crevette</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Udon poulet</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Udon végétarien (Tofu)</div></div><div class="item-price">18<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Ramen" data-nl="Ramen">Ramen</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Ramen bœuf</div><div class="item-desc">bœuf, miso, naruto, œuf, poireau, nori, cébette</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Ramen crevette</div></div><div class="item-price">22<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Ramen poulet</div><div class="item-desc">poulet, miso, naruto, œuf, poireau, nori, cébette</div></div><div class="item-price">21<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Yakisoba" data-nl="Yakisoba">Yakisoba</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Yakisoba bœuf</div><div class="item-desc">bœuf, carotte, chou, brocoli, sésame, ciboulette thaï</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Yakisoba crevette</div></div><div class="item-price">21<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Yakisoba poulet</div></div><div class="item-price">20<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Yakisoba végétarien (tofu)</div></div><div class="item-price">18<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="cat-panel" id="cat-desserts">
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Hot Spring Roll banane, nutella</div></div><div class="item-price">13<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Hot Spring Roll nutella</div></div><div class="item-price">12<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mochi Caramel (2 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mochi Chocolat (2 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mochi Fraise (2 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mochi Mangue (2 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mochi Thé vert (2 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Mochi Vanille (2 pièces)</div></div><div class="item-price">7<small> CHF</small></div></div>
+    </div>
+  </div>
+
+  <!-- BOISSONS -->
+  <div class="cat-panel" id="cat-boissons">
+    <div class="sub-head" data-fr="Boissons sans alcool" data-nl="Alcoholvrije dranken">Boissons sans alcool</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Coca Cola 0,45L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Coca Cola Zéro 0,45L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Fanta 0,45L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Fanta Mango 0,45L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Fuse Tea Lemon 0,45L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Fuse Tea Peach 0,45L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Oishi Green Honey Lemon 0,5L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Oishi Green Original 0,5L</div></div><div class="item-price">4<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Ramune Classique 0,2L</div></div><div class="item-price">5<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Ramune Litchi 0,2L</div></div><div class="item-price">5<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Ramune Fraise 0,2L</div></div><div class="item-price">5<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Valser eau gazeuse 0,5L</div></div><div class="item-price">3<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Valser eau plate 0,5L</div></div><div class="item-price">3<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Bubble Tea 0,5L" data-nl="Bubble Tea 0,5L">Bubble Tea 0,5L</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Bubble Tea Fraise</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Bubble Tea Fruit de la passion</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Bubble Tea Litchi</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Bubble Tea Pêche</div></div><div class="item-price">7<small> CHF</small></div></div>
+      <div class="item"><div class="item-info"><div class="item-name">Bubble Tea Pomme</div></div><div class="item-price">7<small> CHF</small></div></div>
+    </div>
+    <div class="sub-head" data-fr="Suppléments" data-nl="Toevoegingen">Suppléments</div>
+    <div class="items-grid">
+      <div class="item"><div class="item-info"><div class="item-name">Chili · Gingembre · Wasabi · Teriyaki · Spicy mayo</div><div class="item-desc">Sauce soja salée · sucrée · Mangue · Tropicale · Sweet Chili · Mayo teriyaki</div></div><div class="item-price">1<small> CHF</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULES -->
+<section id="formules">
+  <div class="formules-w">
+    <div class="rev">
+      <div class="s-label" data-fr="Nos Formules" data-nl="Onze Formules">Nos Formules</div>
+      <h2 class="s-title" data-fr="MENUS MIDI & SUSHI" data-nl="LUNCH & SUSHI MENU'S">MENUS MIDI &amp; SUSHI</h2>
+    </div>
+    <div class="form-grid rev">
+      <div class="fcard featured">
+        <span class="fcard-badge" data-fr="Menu Midi — avec boisson" data-nl="Lunchmenu — met drankje">Menu Midi — avec boisson</span>
+        <div class="fcard-title" data-fr="Formule 1" data-nl="Formule 1">Formule 1</div>
+        <div class="fcard-desc"><ul><li>Nigiri saumon (2 pièces)</li><li>Maki saumon (6 pièces)</li><li>Gyoza poulet (2 pièces)</li><li data-fr="1 boisson au choix" data-nl="1 drankje naar keuze">1 boisson au choix</li></ul></div>
+        <span class="fcard-price">19 CHF</span>
+        <div class="fcard-jp">一</div>
+      </div>
+      <div class="fcard">
+        <span class="fcard-badge" data-fr="Menu Midi" data-nl="Lunchmenu">Menu Midi</span>
+        <div class="fcard-title" data-fr="Formule 2" data-nl="Formule 2">Formule 2</div>
+        <div class="fcard-desc"><ul><li>Nigiri crevette (2 pièces)</li><li>Maki crevette, spicy mayo (6 pièces)</li><li>Crevette tempura (2 pièces)</li><li data-fr="1 boisson" data-nl="1 drankje">1 boisson</li></ul></div>
+        <span class="fcard-price">22 CHF</span>
+        <div class="fcard-jp">二</div>
+      </div>
+      <div class="fcard">
+        <span class="fcard-badge" data-fr="Végétarien" data-nl="Vegetarisch">Végétarien</span>
+        <div class="fcard-title" data-fr="Formule 3" data-nl="Formule 3">Formule 3</div>
+        <div class="fcard-desc"><ul><li>Nigiri concombre (2 pièces)</li><li>Maki avocat (6 pièces)</li><li>Gyoza végétarien (2 pièces)</li><li data-fr="1 boisson" data-nl="1 drankje">1 boisson</li></ul></div>
+        <span class="fcard-price">17 CHF</span>
+        <div class="fcard-jp">三</div>
+      </div>
+      <div class="fcard">
+        <span class="fcard-badge" data-fr="Poke Bowl" data-nl="Poke Bowl">Poke Bowl</span>
+        <div class="fcard-title" data-fr="Formule 7" data-nl="Formule 7">Formule 7</div>
+        <div class="fcard-desc"><ul><li data-fr="1x protéine au choix" data-nl="1x proteïne naar keuze">1x protéine au choix</li><li>3x toppings</li><li data-fr="1x graines" data-nl="1x zaden">1x graines</li><li data-fr="1x sauce" data-nl="1x saus">1x sauce</li><li data-fr="1 boisson" data-nl="1 drankje">1 boisson</li></ul></div>
+        <span class="fcard-price">20 CHF</span>
+        <div class="fcard-jp">七</div>
+      </div>
+      <div class="fcard">
+        <span class="fcard-badge" data-fr="Ramen / Udon / Yakisoba" data-nl="Ramen / Udon / Yakisoba">Ramen / Udon / Yakisoba</span>
+        <div class="fcard-title" data-fr="Formule 8" data-nl="Formule 8">Formule 8</div>
+        <div class="fcard-desc" data-fr="Yakisoba, Udon ou Ramen au choix + 1 boisson" data-nl="Yakisoba, Udon of Ramen naar keuze + 1 drankje">Yakisoba, Udon ou Ramen au choix + 1 boisson</div>
+        <span class="fcard-price">20 CHF</span>
+        <div class="fcard-jp">八</div>
+      </div>
+      <div class="fcard featured">
+        <span class="fcard-badge" data-fr="2 personnes · Best-seller" data-nl="2 personen · Bestseller">2 personnes · Best-seller</span>
+        <div class="fcard-title">Box 1 (62 pièces)</div>
+        <div class="fcard-desc" data-fr="Nigiri (6 pièces mix) · Maki (24 pièces) · California &amp; Crispy Rolls · Spring Roll · Mango Tango (8 pièces)" data-nl="Nigiri (6 stuks mix) · Maki (24 stuks) · California &amp; Crispy Rolls · Spring Roll · Mango Tango (8 stuks)">Nigiri (6 pièces mix) · Maki (24 pièces) · California &amp; Crispy Rolls · Spring Roll · Mango Tango</div>
+        <span class="fcard-price">107 CHF</span>
+        <div class="fcard-jp">箱</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES -->
+<section id="horaires" class="hours-sec">
+  <div class="hours-w">
+    <div class="rev">
+      <div class="s-label" data-fr="Horaires d'ouverture" data-nl="Openingstijden">Horaires d'ouverture</div>
+      <h2 class="s-title" data-fr="QUAND NOUS RENDRE VISITE" data-nl="WANNEER LANGSKOMEN">QUAND NOUS<br>RENDRE VISITE</h2>
+      <div class="hours-table">
+        <div class="hrow"><span class="hday" data-fr="Lundi" data-nl="Maandag">Lundi</span><span class="htime">11:30–13:30 · 17:30–22:00</span></div>
+        <div class="hrow"><span class="hday" data-fr="Mardi" data-nl="Dinsdag">Mardi</span><span class="htime">11:30–13:30 · 17:30–22:00</span></div>
+        <div class="hrow"><span class="hday" data-fr="Mercredi" data-nl="Woensdag">Mercredi</span><span class="htime">11:30–13:30 · 17:30–22:00</span></div>
+        <div class="hrow"><span class="hday" data-fr="Jeudi" data-nl="Donderdag">Jeudi</span><span class="htime">11:30–13:30 · 17:30–22:00</span></div>
+        <div class="hrow"><span class="hday" data-fr="Vendredi" data-nl="Vrijdag">Vendredi</span><span class="htime">11:30–13:30 · 17:30–22:00</span></div>
+        <div class="hrow"><span class="hday" data-fr="Samedi" data-nl="Zaterdag">Samedi</span><span class="htime">11:30–13:30 · 17:00–22:00</span></div>
+        <div class="hrow"><span class="hday" data-fr="Dimanche" data-nl="Zondag">Dimanche</span><span class="htime">11:30–13:30 · 17:00–22:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + RESERVATION -->
+<section id="contact">
+  <div class="contact-w">
+    <div class="rev">
+      <div class="s-label" data-fr="Nous trouver" data-nl="Ons vinden">Nous trouver</div>
+      <h2 class="s-title" data-fr="VENEZ NOUS VOIR" data-nl="BEZOEK ONS">VENEZ<br>NOUS VOIR</h2>
+      <br>
+      <div class="cinfo-detail">
+        <div class="cicon">📍</div>
+        <div class="ctext"><strong data-fr="Adresse" data-nl="Adres">Adresse</strong><span>Dornacherstrasse 25<br>4500 Solothurn, Suisse</span></div>
+      </div>
+      <div class="cinfo-detail">
+        <div class="cicon">📞</div>
+        <div class="ctext"><strong data-fr="Téléphone" data-nl="Telefoon">Téléphone</strong><span><a href="tel:0041326722277">032 672 22 77</a></span></div>
+      </div>
+      <div class="cinfo-detail">
+        <div class="cicon">✉</div>
+        <div class="ctext"><strong data-fr="Email" data-nl="E-mail">Email</strong><span><a href="mailto:info@sushi-pokemoon.ch">info@sushi-pokemoon.ch</a></span></div>
+      </div>
+      <div class="cinfo-detail">
+        <div class="cicon">🛵</div>
+        <div class="ctext"><strong data-fr="Livraison" data-nl="Bezorging">Livraison</strong><span data-fr="Zone autour de Biberist · 30–60 min" data-nl="Omgeving Biberist · 30–60 min">Zone autour de Biberist · 30–60 min</span></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-w">
+    <div class="foot-logo"><em>SUSHI</em>&amp;POKE<em>MOON</em></div>
+    <div class="socials">
+      <a class="soc" href="#">IG</a>
+      <a class="soc" href="#">FB</a>
+    </div>
+    <div class="foot-copy" data-fr="© 2026 Sushi &amp; Poke Moon · Solothurn · Tous droits réservés" data-nl="© 2026 Sushi &amp; Poke Moon · Solothurn · Alle rechten voorbehouden">© 2026 Sushi &amp; Poke Moon · Solothurn · Tous droits réservés</div>
+  </div>
+</footer>
+
+<!-- QUICK CALL BUTTON -->
+<a class="quick-call" href="tel:0041326722277" id="quickCall">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.5 19.79 19.79 0 01.01 4.18 2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  <span data-fr="Appeler" data-nl="Bellen">Appeler</span>
+</a>
+
+
+
+<script>
+// ── DRAWER ──
+function toggleDrawer(){
+  document.getElementById('hamBtn').classList.toggle('open');
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drawerOverlay').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('drawer').classList.contains('open') ? 'hidden' : '';
+}
+function closeDrawer(){
+  document.getElementById('hamBtn').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── TABS ──
+function showCat(id){
+  document.querySelectorAll('.cat-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('cat-'+id).classList.add('active');
+  event.target.classList.add('active');
+  // scroll active button into view
+  event.target.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'});
+}
+
+// ── SCROLL TO TOP ──
+function scrollToTop(e){
+  e.preventDefault();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('vis');obs.unobserve(el.target)}});
+},{threshold:.08});
+document.querySelectorAll('.rev').forEach(r=>obs.observe(r));
+
+// ── BOTTOM BAR ACTIVE STATE ──
+const sections = ['contact','horaires','formules','menu','about'];
+const tabs = {
+  'about': document.querySelector('[href="#"]') || document.getElementById('tab-home'),
+  'menu': document.querySelector('[href="#menu"]'),
+  'formules': document.querySelector('[href="#formules"]'),
+  'horaires': document.querySelector('[href="#horaires"]'),
+  'contact': document.querySelector('[href="#contact"]'),
+};
+const sectionEls = {};
+sections.forEach(id=>{sectionEls[id]=document.getElementById(id)});
+
+window.addEventListener('scroll',()=>{
+  const y = window.scrollY + window.innerHeight*0.4;
+  let active = 'home';
+  for(const id of sections.reverse()){
+    const el = sectionEls[id];
+    if(el && el.offsetTop <= y){active=id;break;}
+  }
+  sections.reverse();
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  const tabEl = active === 'home' ? document.getElementById('tab-home') : document.querySelector(`[href="#${active}"]`);
+  if(tabEl) tabEl.classList.add('active');
+
+  // hide call button when near contact section
+  const contact = document.getElementById('contact');
+  if(contact){
+    const qc = document.getElementById('quickCall');
+    if(window.scrollY + window.innerHeight > contact.offsetTop + 200){
+      qc.classList.add('hide');
+    } else {
+      qc.classList.remove('hide');
+    }
+  }
+},{passive:true});
+
+// ── LANGUAGE SWITCHER ──
+let currentLang = 'fr';
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if(val){
+      if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){el.placeholder=val;}
+      else if(el.tagName==='OPTION'){el.textContent=val;}
+      else{el.textContent=val;}
+    }
+  });
+  document.querySelectorAll('[data-placeholder-fr]').forEach(el => {
+    const val = el.getAttribute('data-placeholder-' + lang);
+    if(val) el.placeholder=val;
+  });
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    const val = btn.getAttribute('data-' + lang);
+    if(val) btn.textContent=val;
+  });
+}
+</script>
+</body>
+</html>
